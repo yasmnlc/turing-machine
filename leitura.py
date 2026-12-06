@@ -1,8 +1,9 @@
-"""Transforma o arquivo de regras e as strings de entrada nas estruturas que o motor de execuçãp (maquina.py)) vai usar."""
+"""Transforma o arquivo de regras e as strings de entrada nas estruturas que o motor de execução (maquina.py) vai usar."""
 
 BRANCO = "B"
 ESTADO_INICIAL = "q0"
 MOVIMENTOS = ("R", "L")
+
 
 def carregar_instrucoes(caminho):
     """
@@ -20,7 +21,7 @@ def carregar_instrucoes(caminho):
 
     with arquivo:
         for numero, linha in enumerate(arquivo, start=1):
-            linha = linha.split("#")[0].strip()  # remove comentário e espaços
+            linha = linha.split("#")[0].strip()
             if not linha:
                 continue
 
@@ -55,6 +56,7 @@ def carregar_instrucoes(caminho):
 
     return instrucoes
 
+
 def extrair_conjuntos(instrucoes):
     """
     Percorre as instruções e devolve:
@@ -73,6 +75,7 @@ def extrair_conjuntos(instrucoes):
 
     return estados, alfabeto
 
+
 def montar_fita(entradas):
     """
     Recebe uma lista de strings (ex.: ["abc", "def"]) e devolve a fita inicial
@@ -80,15 +83,14 @@ def montar_fita(entradas):
         ["abc", "def"] -> ['B','a','b','c','B','d','e','f']
     """
     fita = [BRANCO]
-    for i, palavra in enumerate(entradas):
-        if i > 0:
+    for indice, palavra in enumerate(entradas):
+        if indice > 0:
             fita.append(BRANCO)
         fita.extend(palavra)
     return fita
 
 
 def preparar(caminho_regras, entradas):
-
     instrucoes = carregar_instrucoes(caminho_regras)
     estados, alfabeto = extrair_conjuntos(instrucoes)
 

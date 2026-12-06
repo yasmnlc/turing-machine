@@ -1,0 +1,14 @@
+# Inversor de bits (troca 0 por 1 e 1 por 0)
+# Exemplo de entrada: 0110 -> saída esperada: B1001B
+
+q0 B R q1
+
+q1 0 1 q2
+q1 1 0 q2
+q1 B L q3
+
+q2 0 R q1
+q2 1 R q1
+
+q3 0 L q3
+q3 1 L q3
