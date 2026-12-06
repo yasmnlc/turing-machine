@@ -1,17 +1,9 @@
-"""Transforma o arquivo de regras e as strings de entrada nas estruturas que o motor de execução (maquina.py) vai usar."""
-
 BRANCO = "B"
 ESTADO_INICIAL = "q0"
 MOVIMENTOS = ("R", "L")
 
 
 def carregar_instrucoes(caminho):
-    """
-    Lê o arquivo de quádruplas e devolve um dicionário:
-        (qi, sj) -> (acao, ql)
-    'acao' pode ser 'R', 'L' ou um símbolo a ser escrito (sk).
-    Linhas em branco e comentários (#) são ignorados.
-    """
     instrucoes = {}
 
     try:
@@ -58,11 +50,6 @@ def carregar_instrucoes(caminho):
 
 
 def extrair_conjuntos(instrucoes):
-    """
-    Percorre as instruções e devolve:
-      - estados: todos os qi e ql
-      - alfabeto: todos os sj e sk (sem contar R e L, que são movimentos)
-    """
     estados = set()
     alfabeto = set()
 
@@ -77,11 +64,6 @@ def extrair_conjuntos(instrucoes):
 
 
 def montar_fita(entradas):
-    """
-    Recebe uma lista de strings (ex.: ["abc", "def"]) e devolve a fita inicial
-    como lista de caracteres, começando com B e separando as entradas por B.
-        ["abc", "def"] -> ['B','a','b','c','B','d','e','f']
-    """
     fita = [BRANCO]
     for indice, palavra in enumerate(entradas):
         if indice > 0:

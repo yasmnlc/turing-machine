@@ -1,6 +1,3 @@
-# Soma unária de dois números separados por B
-# Exemplo de entrada: 111 11 (fita inicial B111B11) -> saída esperada: B11111BB
-
 q0 B R q1
 
 q1 1 R q1
